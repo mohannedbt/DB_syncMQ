@@ -1,4 +1,4 @@
-package gl2.example;
+package gl2.example.shared;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

@@ -1,6 +1,7 @@
-package gl2.example;
+package gl2.example.old;
 
 import com.rabbitmq.client.*;
+import gl2.example.shared.JdbcInsert;
 
 public class HeadOfficeReceiver {
 

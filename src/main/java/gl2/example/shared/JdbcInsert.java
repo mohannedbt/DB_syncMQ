@@ -1,4 +1,4 @@
-package gl2.example;
+package gl2.example.shared;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -41,6 +41,29 @@ public class JdbcInsert {
 
             pst.executeUpdate();
         }
+    }
+    public static void insertHO(String message) throws Exception {
+
+        // message format:
+        // BO1|2026-04-12|Tunis|Laptop|2|1200
+
+        String[] parts = message.split("\\|");
+
+        String boId = parts[0];      // optional
+        String date = parts[1];
+        String region = parts[2];
+        String product = parts[3];
+        int qty = Integer.parseInt(parts[4]);
+        double cost = Double.parseDouble(parts[5]);
+
+        JdbcInsert.insertSale(
+                "HO",   // HO database
+                date,
+                region,
+                product,
+                qty,
+                cost
+        );
     }
 
     /* ================= SYNC FUNCTION ================= */
